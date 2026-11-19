@@ -3,12 +3,12 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use App\Models\Category;
 use App\Models\Skill;
 use App\Models\Technology;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
@@ -20,31 +20,41 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // 1. Buat Akun Admin & User
-        User::create([
-            'name' => 'Admin',
-            'email' => 'admin@example.com',
-            'password' => Hash::make('12345'),
-            'role' => 'admin',
-        ]);
+        User::updateOrCreate(
+            ['email' => 'admin@example.com'],
+            [
+                'name' => 'Admin',
+                'password' => Hash::make('12345'),
+                'role' => 'admin',
+            ]
+        );
 
-        User::create([
-            'name' => 'User',
-            'email' => 'user@example.com',
-            'password' => Hash::make('12345'),
-        ]);
+        User::updateOrCreate(
+            ['email' => 'user@example.com'],
+            [
+                'name' => 'User',
+                'password' => Hash::make('12345'),
+                'role' => 'user',
+            ]
+        );
 
         // 2. Buat Data Dummy Skills & Technologies (Supaya Dashboard tidak 0)
-        Skill::insert([
-            ['name' => 'Web Development', 'level' => 'Intermediate', 'percentage' => 80, 'created_at' => now(), 'updated_at' => now()],
-            ['name' => '3D Modeling', 'level' => 'Beginner', 'percentage' => 60, 'created_at' => now(), 'updated_at' => now()],
-            ['name' => 'UI/UX Design', 'level' => 'Intermediate', 'percentage' => 70, 'created_at' => now(), 'updated_at' => now()],
-        ]);
+        $skills = [
+            ['name' => 'Web Development', 'level' => 'Intermediate', 'percentage' => 80],
+            ['name' => '3D Modeling', 'level' => 'Beginner', 'percentage' => 60],
+            ['name' => 'UI/UX Design', 'level' => 'Intermediate', 'percentage' => 70],
+        ];
 
-        Technology::insert([
-            ['name' => 'Laravel', 'created_at' => now(), 'updated_at' => now()],
-            ['name' => 'Tailwind CSS', 'created_at' => now(), 'updated_at' => now()],
-            ['name' => 'Blender', 'created_at' => now(), 'updated_at' => now()],
-        ]);
+        foreach ($skills as $skill) {
+            Skill::updateOrCreate(['name' => $skill['name']], $skill);
+        }
+
+        foreach (['Laravel', 'Tailwind CSS', 'Blender'] as $techName) {
+            Technology::updateOrCreate(
+                ['name' => $techName],
+                ['slug' => Str::slug($techName)]
+            );
+        }
 
         // 3. Panggil Seeder Category dan Project
         $this->call([

@@ -14,23 +14,31 @@ class ProjectController extends Controller
 {
     public function index(Request $request)
     {
-        $search  = $request->input('search');
-        $perPage = (int) $request->input('per_page', 10);
+        $search  = $request->query('search');
+        $status  = $request->query('status');
+        $perPage = (int) $request->query('per_page', 10);
+        $filterError = null;
 
-        if (! in_array($perPage, [5, 10, 25])) {
+        if (! in_array($perPage, [5, 10, 25], true)) {
             $perPage = 10;
+        }
+
+        if ($status !== null && $status !== '' && ! in_array($status, ['draft', 'published'], true)) {
+            $filterError = 'Status filter tidak valid. Pilih Published atau Draft.';
         }
 
         $projects = Project::with('category')
             ->withCount('images')
-            ->when($search, function ($query) use ($search) {
-                $query->where('title', 'like', '%' . $search . '%');
-            })
-            ->orderBy('id', 'desc')
+            ->when($search, fn ($query, $s) =>
+                $query->where(fn ($w) => $w->where('title', 'like', "%{$s}%")
+                    ->orWhere('short_description', 'like', "%{$s}%")))
+            ->when(in_array($status, ['draft', 'published'], true), fn ($query) =>
+                $query->where('status', $status))
+            ->orderByDesc('id')
             ->paginate($perPage)
             ->withQueryString();
 
-        return view('posts.projects.index', compact('projects', 'search', 'perPage'));
+        return view('posts.projects.index', compact('projects', 'search', 'status', 'perPage', 'filterError'));
     }
 
     public function create()
@@ -45,6 +53,7 @@ class ProjectController extends Controller
     {
         $validated = $request->validate($this->rules());
         $validated['slug'] = Str::slug($validated['title']);
+        $validated['description'] = $validated['description'] ?? '';
 
         if ($request->hasFile('thumbnail')) {
             $validated['thumbnail'] = $request->file('thumbnail')
@@ -76,6 +85,7 @@ class ProjectController extends Controller
     {
         $validated = $request->validate($this->rules($project));
         $validated['slug'] = Str::slug($validated['title']);
+        $validated['description'] = $validated['description'] ?? '';
 
         if ($request->hasFile('thumbnail')) {
             if ($project->thumbnail) {

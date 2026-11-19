@@ -20,7 +20,7 @@ Route::get('/home', function () {
 Route::get('/projects', [PortfolioController::class, 'projects'])
     ->name('projects');
 
-Route::get('/projects/{project}', [PortfolioController::class, 'show'])
+Route::get('/projects/{project:slug}', [PortfolioController::class, 'show'])
     ->name('projects.show');
 
 // Setelah login, Breeze mengarah ke route 'dashboard'.
