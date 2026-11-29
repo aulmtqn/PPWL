@@ -32,9 +32,12 @@
             </main>
 
             <footer class="bg-white border-t border-gray-200 mt-12">
-                <div class="max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-sm text-gray-700">
+                <div class="max-w-7xl mx-auto py-3 px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-sm text-gray-700">
                     <span>Portofolio Praktikum Pemrograman Web Lanjut</span>
-                    <a href="{{ route('projects') }}" class="text-blue-700 hover:text-blue-800 underline underline-offset-2">Daftar Project Publik</a>
+                    <div class="flex flex-wrap items-center gap-4">
+                        <a href="{{ route('projects') }}" class="inline-flex items-center min-h-[44px] text-blue-700 hover:text-blue-800 active:text-blue-900 underline underline-offset-2">Daftar Project Publik</a>
+                        <a href="{{ route('contact') }}" class="inline-flex items-center min-h-[44px] text-blue-700 hover:text-blue-800 active:text-blue-900 underline underline-offset-2">Hubungi Saya</a>
+                    </div>
                 </div>
             </footer>
         </div>

@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\ContactAdminController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\ProfileController;
@@ -16,15 +18,20 @@ Route::get('/home', function () {
     return view('home');
 });
 
-// Route publik (tanpa login): daftar project dan detail project + gallery
 Route::get('/projects', [PortfolioController::class, 'projects'])
     ->name('projects');
 
 Route::get('/projects/{project:slug}', [PortfolioController::class, 'show'])
     ->name('projects.show');
 
-// Setelah login, Breeze mengarah ke route 'dashboard'.
-// Admin diteruskan ke dashboard admin, user biasa melihat halaman dashboard sederhana.
+Route::get('/contact', [ContactController::class, 'create'])
+    ->name('contact');
+
+Route::post('/contact', [ContactController::class, 'store'])
+    ->middleware('throttle:contact')
+    ->name('contact.store');
+
+// Redirect admin accounts straight to the admin dashboard after Breeze login.
 Route::get('/dashboard', function () {
     if (auth()->user()->role === 'admin') {
         return redirect()->route('post.dashboard.index');
@@ -34,7 +41,6 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
-
     Route::get('/post/profile-saya', function () {
         return view('projects.profile-saya');
     })->name('post.profile-saya');
@@ -43,15 +49,11 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    // Grup admin: URL diawali /post, nama route diawali post.
     Route::prefix('post')->name('post.')->middleware('admin')->group(function () {
-        // GET /post/dashboard -> post.dashboard.index
         Route::resource('dashboard', DashboardController::class)->only(['index']);
 
-        // CRUD project (show tidak dipakai, detail publik ada di /projects/{project})
         Route::resource('projects', ProjectController::class)->except(['show']);
 
-        // Gallery project: upload banyak gambar, edit caption, hapus gambar
         Route::post('projects/{project}/images', [ProjectGalleryController::class, 'store'])
             ->name('projects.images.store');
         Route::put('projects/{project}/images/{image}', [ProjectGalleryController::class, 'update'])
@@ -59,8 +61,12 @@ Route::middleware('auth')->group(function () {
         Route::delete('projects/{project}/images/{image}', [ProjectGalleryController::class, 'destroy'])
             ->name('projects.images.destroy');
 
-        // Latihan mandiri: edit skill (index, edit, update)
         Route::resource('skills', SkillController::class)->only(['index', 'edit', 'update']);
+
+        Route::get('contacts', [ContactAdminController::class, 'index'])
+            ->name('contacts.index');
+        Route::get('contacts/{contact}', [ContactAdminController::class, 'show'])
+            ->name('contacts.show');
     });
 });
 

@@ -1,14 +1,17 @@
 @php
     $isAdmin = auth()->check() && auth()->user()->role === 'admin';
 
-    // Menu utama: link publik untuk semua orang, link admin hanya untuk role admin
-    $menu = [['label' => 'Projects', 'route' => 'projects', 'active' => 'projects*']];
+    $menu = [
+        ['label' => 'Projects', 'route' => 'projects', 'active' => 'projects*'],
+        ['label' => 'Contact',  'route' => 'contact',  'active' => 'contact*'],
+    ];
 
     if ($isAdmin) {
         $menu = array_merge([
             ['label' => 'Dashboard',      'route' => 'post.dashboard.index', 'active' => 'post.dashboard.*'],
             ['label' => 'Kelola Project', 'route' => 'post.projects.index',  'active' => 'post.projects.*'],
             ['label' => 'Skills',         'route' => 'post.skills.index',    'active' => 'post.skills.*'],
+            ['label' => 'Messages',       'route' => 'post.contacts.index',  'active' => 'post.contacts.*'],
         ], $menu);
     } elseif (auth()->check()) {
         array_unshift($menu, ['label' => 'Dashboard', 'route' => 'dashboard', 'active' => 'dashboard']);
