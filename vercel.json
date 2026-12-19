@@ -28,7 +28,7 @@
   ],
   "env": {
     "APP_NAME": "Portofolio PPWL",
-    "APP_URL": "https://ppwl-chi.vercel.app",
+    "APP_URL": "https://ppwl-auliamuttaqin.vercel.app",
     "APP_ENV": "production",
     "APP_DEBUG": "false",
     "APP_CONFIG_CACHE": "/tmp/config.php",
