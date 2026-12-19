@@ -10,11 +10,16 @@
   },
   "routes": [
     {
-      "handle": "filesystem"
-    },
-    {
       "src": "/build/(.*)",
       "dest": "/build/$1"
+    },
+    {
+      "src": "/favicon.ico",
+      "dest": "/favicon.ico"
+    },
+    {
+      "src": "/robots.txt",
+      "dest": "/robots.txt"
     },
     {
       "src": "/(.*)",
@@ -23,6 +28,7 @@
   ],
   "env": {
     "APP_NAME": "Portofolio PPWL",
+    "APP_URL": "https://ppwl-chi.vercel.app",
     "APP_ENV": "production",
     "APP_DEBUG": "false",
     "APP_CONFIG_CACHE": "/tmp/config.php",

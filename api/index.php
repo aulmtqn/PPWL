@@ -5,6 +5,11 @@ use Illuminate\Http\Request;
 
 define('LARAVEL_START', microtime(true));
 
+// Normalize SCRIPT_NAME so Symfony Request does not treat "/api" as a subdirectory baseUrl
+// (otherwise /api/projects would lose its /api prefix and hit web /projects instead of REST API).
+$_SERVER['SCRIPT_NAME'] = '/index.php';
+$_SERVER['PHP_SELF'] = '/index.php';
+
 // Ensure writable temporary storage directories exist on Vercel's read-only filesystem.
 $tmpStorage = '/tmp/storage';
 foreach ([
