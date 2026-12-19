@@ -1,0 +1,72 @@
+@extends('layouts.app')
+
+@section('title', 'Edit Pendidikan')
+
+@section('content')
+<div class="max-w-2xl mx-auto py-6 sm:py-8 px-4 space-y-5">
+    <h1 class="text-2xl font-bold text-gray-900">Edit Riwayat Pendidikan</h1>
+
+    <form method="POST" action="{{ route('post.educations.update', $education) }}"
+          class="bg-white rounded-lg border border-gray-300 shadow-sm p-6 space-y-4">
+        @csrf
+        @method('PUT')
+
+        <div>
+            <label for="institution" class="block text-sm font-semibold text-gray-900 mb-1.5">Institusi</label>
+            <input type="text" name="institution" id="institution" value="{{ old('institution', $education->institution) }}" required
+                   class="w-full min-h-[44px] border border-gray-400 rounded-md px-3 py-2 text-gray-900">
+            @error('institution')
+                <p class="text-red-700 text-sm mt-1">{{ $message }}</p>
+            @enderror
+        </div>
+
+        <div>
+            <label for="degree" class="block text-sm font-semibold text-gray-900 mb-1.5">Program Studi / Jurusan</label>
+            <input type="text" name="degree" id="degree" value="{{ old('degree', $education->degree) }}" required
+                   class="w-full min-h-[44px] border border-gray-400 rounded-md px-3 py-2 text-gray-900">
+            @error('degree')
+                <p class="text-red-700 text-sm mt-1">{{ $message }}</p>
+            @enderror
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+                <label for="period" class="block text-sm font-semibold text-gray-900 mb-1.5">Periode</label>
+                <input type="text" name="period" id="period" value="{{ old('period', $education->period) }}" required
+                       class="w-full min-h-[44px] border border-gray-400 rounded-md px-3 py-2 text-gray-900">
+                @error('period')
+                    <p class="text-red-700 text-sm mt-1">{{ $message }}</p>
+                @enderror
+            </div>
+            <div>
+                <label for="sort_order" class="block text-sm font-semibold text-gray-900 mb-1.5">Urutan Tampil</label>
+                <input type="number" name="sort_order" id="sort_order" min="0" value="{{ old('sort_order', $education->sort_order) }}"
+                       class="w-full min-h-[44px] border border-gray-400 rounded-md px-3 py-2 text-gray-900">
+                @error('sort_order')
+                    <p class="text-red-700 text-sm mt-1">{{ $message }}</p>
+                @enderror
+            </div>
+        </div>
+
+        <div>
+            <label for="description" class="block text-sm font-semibold text-gray-900 mb-1.5">Deskripsi</label>
+            <textarea name="description" id="description" rows="4"
+                      class="w-full border border-gray-400 rounded-md px-3 py-2 text-gray-900">{{ old('description', $education->description) }}</textarea>
+            @error('description')
+                <p class="text-red-700 text-sm mt-1">{{ $message }}</p>
+            @enderror
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-1">
+            <button type="submit"
+                    class="inline-flex items-center justify-center min-h-[44px] px-5 py-2 rounded-md bg-blue-700 text-sm font-semibold text-white hover:bg-blue-800 active:bg-blue-900 transition">
+                Perbarui Pendidikan
+            </button>
+            <a href="{{ route('post.educations.index') }}"
+               class="inline-flex items-center justify-center min-h-[44px] px-5 py-2 rounded-md border border-gray-500 bg-white text-sm font-semibold text-gray-800 hover:bg-gray-100 transition">
+                Batal
+            </a>
+        </div>
+    </form>
+</div>
+@endsection

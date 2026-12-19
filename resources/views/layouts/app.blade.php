@@ -35,6 +35,8 @@
                 <div class="max-w-7xl mx-auto py-3 px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-sm text-gray-700">
                     <span>Portofolio Praktikum Pemrograman Web Lanjut</span>
                     <div class="flex flex-wrap items-center gap-4">
+                        <a href="{{ route('home') }}" class="inline-flex items-center min-h-[44px] text-blue-700 hover:text-blue-800 active:text-blue-900 underline underline-offset-2">Home</a>
+                        <a href="{{ route('about') }}" class="inline-flex items-center min-h-[44px] text-blue-700 hover:text-blue-800 active:text-blue-900 underline underline-offset-2">Tentang Saya</a>
                         <a href="{{ route('projects') }}" class="inline-flex items-center min-h-[44px] text-blue-700 hover:text-blue-800 active:text-blue-900 underline underline-offset-2">Daftar Project Publik</a>
                         <a href="{{ route('contact') }}" class="inline-flex items-center min-h-[44px] text-blue-700 hover:text-blue-800 active:text-blue-900 underline underline-offset-2">Hubungi Saya</a>
                     </div>

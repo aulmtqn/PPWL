@@ -2,6 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Models\Education;
+use App\Models\Experience;
 use App\Models\User;
 use App\Models\Skill;
 use App\Models\Technology;
@@ -55,6 +57,33 @@ class DatabaseSeeder extends Seeder
                 ['slug' => Str::slug($techName)]
             );
         }
+
+        Experience::updateOrCreate(
+            ['title' => 'Pengembang Web Portofolio Praktikum', 'organization' => 'Universitas Gadjah Mada'],
+            [
+                'period'      => '2025 - Sekarang',
+                'description' => 'Membangun aplikasi portofolio Laravel dengan CRUD admin, REST API, rate limiting, caching, dan queue.',
+                'sort_order'  => 1,
+            ]
+        );
+
+        Education::updateOrCreate(
+            ['institution' => 'Universitas Gadjah Mada', 'degree' => 'Program Studi Teknologi Rekayasa Perangkat Lunak'],
+            [
+                'period'      => '2025 - Sekarang',
+                'description' => 'Fokus pada pengembangan perangkat lunak, basis data, dan pemrograman web lanjut.',
+                'sort_order'  => 1,
+            ]
+        );
+
+        Education::updateOrCreate(
+            ['institution' => 'SMA Negeri 1 Medan', 'degree' => 'Jurusan IPA'],
+            [
+                'period'      => '2022 - 2025',
+                'description' => 'Pendidikan menengah atas jurusan Ilmu Pengetahuan Alam.',
+                'sort_order'  => 2,
+            ]
+        );
 
         // 3. Panggil Seeder Category dan Project
         $this->call([

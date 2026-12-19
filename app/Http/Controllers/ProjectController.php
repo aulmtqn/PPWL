@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\Project;
 use App\Models\Technology;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -54,6 +55,7 @@ class ProjectController extends Controller
         $validated = $request->validate($this->rules());
         $validated['slug'] = Str::slug($validated['title']);
         $validated['description'] = $validated['description'] ?? '';
+        $validated['is_featured'] = $request->boolean('is_featured');
 
         if ($request->hasFile('thumbnail')) {
             $validated['thumbnail'] = $request->file('thumbnail')
@@ -61,10 +63,12 @@ class ProjectController extends Controller
         }
 
         $technologyIds = $validated['technologies'] ?? [];
-        unset($validated['technologies']); // bukan kolom tabel projects
+        unset($validated['technologies']);
 
         $project = Project::create($validated);
         $project->technologies()->attach($technologyIds);
+
+        Cache::forget('portfolio.featured');
 
         return redirect()->route('post.projects.index')
             ->with('success', 'Project berhasil ditambahkan.');
@@ -86,6 +90,7 @@ class ProjectController extends Controller
         $validated = $request->validate($this->rules($project));
         $validated['slug'] = Str::slug($validated['title']);
         $validated['description'] = $validated['description'] ?? '';
+        $validated['is_featured'] = $request->boolean('is_featured');
 
         if ($request->hasFile('thumbnail')) {
             if ($project->thumbnail) {
@@ -100,6 +105,8 @@ class ProjectController extends Controller
 
         $project->update($validated);
         $project->technologies()->sync($technologyIds);
+
+        Cache::forget('portfolio.featured');
 
         return redirect()->route('post.projects.index')
             ->with('success', 'Project berhasil diperbarui.');
@@ -117,6 +124,8 @@ class ProjectController extends Controller
 
         $project->delete();
 
+        Cache::forget('portfolio.featured');
+
         return redirect()->route('post.projects.index')
             ->with('success', 'Project dihapus.');
     }
@@ -129,6 +138,7 @@ class ProjectController extends Controller
             'short_description' => 'nullable|max:255',
             'description'       => 'nullable|string',
             'status'            => 'required|in:draft,published',
+            'is_featured'       => 'nullable|boolean',
             'project_date'      => 'nullable|date',
             'project_url'       => 'nullable|url|max:255',
             'repository_url'    => 'nullable|url|max:255',

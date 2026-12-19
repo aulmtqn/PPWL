@@ -2,6 +2,8 @@
     $isAdmin = auth()->check() && auth()->user()->role === 'admin';
 
     $menu = [
+        ['label' => 'Home',     'route' => 'home',     'active' => 'home'],
+        ['label' => 'About',    'route' => 'about',    'active' => 'about'],
         ['label' => 'Projects', 'route' => 'projects', 'active' => 'projects*'],
         ['label' => 'Contact',  'route' => 'contact',  'active' => 'contact*'],
     ];
@@ -23,7 +25,7 @@
         <div class="flex justify-between h-16">
             <div class="flex">
                 <div class="shrink-0 flex items-center">
-                    <a href="{{ route('projects') }}" aria-label="Beranda Project Portofolio" class="inline-flex items-center min-h-[44px] min-w-[44px] rounded px-1">
+                    <a href="{{ route('home') }}" aria-label="Beranda Portofolio" class="inline-flex items-center min-h-[44px] min-w-[44px] rounded px-1">
                         <x-application-logo class="block h-9 w-auto fill-current text-gray-800" />
                     </a>
                 </div>

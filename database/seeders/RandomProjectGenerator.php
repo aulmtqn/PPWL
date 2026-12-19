@@ -17,6 +17,7 @@ class RandomProjectGenerator extends Seeder
 
         for ($i = 1; $i <= 25; $i++) {
             $title = fake()->unique()->sentence(3);
+            $isFeatured = $i <= 6;
 
             $project = Project::create([
                 'title'             => $title,
@@ -24,7 +25,8 @@ class RandomProjectGenerator extends Seeder
                 'short_description' => fake()->sentence(8),
                 'description'       => fake()->paragraph(2),
                 'category_id'       => $categoryIds->isNotEmpty() ? $categoryIds->random() : null,
-                'status'            => fake()->randomElement(['published', 'draft']),
+                'status'            => $isFeatured ? 'published' : fake()->randomElement(['published', 'draft']),
+                'is_featured'       => $isFeatured,
                 'project_date'      => fake()->date(),
             ]);
 

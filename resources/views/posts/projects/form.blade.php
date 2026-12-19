@@ -104,8 +104,8 @@
 </div>
 
 <div class="mb-4">
-    <label for="status" class="block text-gray-700 font-bold mb-2">Status</label>
-    <select name="status" id="status" class="w-full border border-gray-300 p-2 rounded">
+    <label for="status" class="block text-gray-800 font-bold mb-2">Status</label>
+    <select name="status" id="status" class="w-full border border-gray-400 p-2 rounded">
         @foreach (['draft' => 'Draft', 'published' => 'Published'] as $value => $label)
             <option value="{{ $value }}" @selected(old('status', $project?->status ?? 'draft') === $value)>
                 {{ $label }}
@@ -113,7 +113,19 @@
         @endforeach
     </select>
     @error('status')
-        <p class="text-red-500 text-sm">{{ $message }}</p>
+        <p class="text-red-700 text-sm mt-1">{{ $message }}</p>
+    @enderror
+</div>
+
+<div class="mb-4">
+    <label for="is_featured" class="inline-flex items-center gap-2 min-h-[44px] text-sm font-medium text-gray-800">
+        <input type="checkbox" name="is_featured" id="is_featured" value="1"
+               @checked(old('is_featured', (bool) ($project?->is_featured ?? false)))
+               class="rounded border-gray-400 text-blue-700">
+        <span>Tampilkan sebagai Project Unggulan di halaman Home</span>
+    </label>
+    @error('is_featured')
+        <p class="text-red-700 text-sm mt-1">{{ $message }}</p>
     @enderror
 </div>
 
